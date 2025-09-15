@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://dknxfjbjdhuni"]
+
+[ext_resource type="PackedScene" uid="uid://dkli0vntvqbfb" path="res://Chars/player.tscn" id="1_l6tvv"]
+[ext_resource type="Script" path="res://Scripts/level.gd" id="1_yqq0b"]
+[ext_resource type="PackedScene" uid="uid://bloqnqduboa13" path="res://Chars/enemy.tscn" id="2_64awl"]
+[ext_resource type="Texture2D" uid="uid://c3ix7lr0rmulc" path="res://Assets/Background.png" id="3_vebc1"]
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_yqq0b")
+metadata/Enemies_Array = [ExtResource("2_64awl")]
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("3_vebc1")
+
+[node name="player" parent="." instance=ExtResource("1_l6tvv")]
+
+[node name="enemy_spawn_timer" type="Timer" parent="."]
+autostart = true
+
+[node name="enemy" parent="." instance=ExtResource("2_64awl")]
+position = Vector2(-316, -212)
+
+[connection signal="timeout" from="enemy_spawn_timer" to="." method="_on_spawn_timer_timeout"]

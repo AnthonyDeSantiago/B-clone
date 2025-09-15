@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://bloqnqduboa13"]
+
+[ext_resource type="Script" path="res://Scripts/enemy.gd" id="1_yv8k7"]
+[ext_resource type="Texture2D" uid="uid://dm0jdh7gjv6n5" path="res://icon.svg" id="2_kihyv"]
+[ext_resource type="PackedScene" uid="uid://c8sji6b2hcqiq" path="res://Chars/currency.tscn" id="3_bthkg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h43oh"]
+size = Vector2(120, 118)
+
+[node name="enemy" type="CharacterBody2D"]
+script = ExtResource("1_yv8k7")
+metadata/currency_array = [null]
+
+[node name="Icon" type="Sprite2D" parent="."]
+modulate = Color(1, 0.0666667, 0, 1)
+texture = ExtResource("2_kihyv")
+
+[node name="Area2D" type="Area2D" parent="."]
+visible = false
+metadata/currency = ExtResource("3_bthkg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_h43oh")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_projectile_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_player_detect_area_entered"]

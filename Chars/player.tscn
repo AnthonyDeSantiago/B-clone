@@ -1,0 +1,104 @@
+[gd_scene load_steps=9 format=3 uid="uid://dkli0vntvqbfb"]
+
+[ext_resource type="Script" path="res://Scripts/player.gd" id="1_ebayf"]
+[ext_resource type="Texture2D" uid="uid://dm0jdh7gjv6n5" path="res://icon.svg" id="1_jpa6p"]
+[ext_resource type="PackedScene" uid="uid://bdu6j7t406lbe" path="res://Chars/gun.tscn" id="3_53iq8"]
+[ext_resource type="Texture2D" uid="uid://dd7sg3yh2ntp3" path="res://Assets/life_bar_under.png" id="4_d7si4"]
+[ext_resource type="Texture2D" uid="uid://cmo3lq8f4nu1l" path="res://Assets/life_bar.png" id="4_t8ykm"]
+[ext_resource type="FontFile" uid="uid://oamiw1ce1fgb" path="res://fonts/Xolonium-Regular.ttf" id="6_fxhr3"]
+[ext_resource type="Script" path="res://Scripts/timer_text.gd" id="7_msdwm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_831ug"]
+size = Vector2(117, 115)
+
+[node name="player" type="CharacterBody2D"]
+script = ExtResource("1_ebayf")
+
+[node name="Icon" type="Sprite2D" parent="."]
+texture = ExtResource("1_jpa6p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, -0.5)
+shape = SubResource("RectangleShape2D_831ug")
+
+[node name="gun" parent="." instance=ExtResource("3_53iq8")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.5, 0.5)
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -1000.0
+offset_top = -800.0
+offset_right = 1000.0
+offset_bottom = 800.0
+
+[node name="TimerText" type="Label" parent="HUD"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 88.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("6_fxhr3")
+theme_override_font_sizes/font_size = 86
+text = "0"
+script = ExtResource("7_msdwm")
+
+[node name="RoundTimer" type="Timer" parent="HUD"]
+wait_time = 60.0
+autostart = true
+
+[node name="Stats" type="VBoxContainer" parent="HUD"]
+layout_mode = 0
+offset_right = 533.0
+offset_bottom = 120.0
+alignment = 1
+
+[node name="HealthBar" type="TextureProgressBar" parent="HUD/Stats"]
+layout_mode = 2
+texture_under = ExtResource("4_d7si4")
+texture_progress = ExtResource("4_t8ykm")
+
+[node name="Money" type="Label" parent="HUD/Stats"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.784314, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(6.9188e-08, 0.183131, 3.00817e-07, 1)
+theme_override_fonts/font = ExtResource("6_fxhr3")
+theme_override_font_sizes/font_size = 64
+text = "0"
+horizontal_alignment = 1
+
+[node name="GameOverGroup" type="VBoxContainer" parent="HUD"]
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -349.0
+offset_top = -117.5
+offset_right = 349.0
+offset_bottom = 117.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverText" type="Label" parent="HUD/GameOverGroup"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_fxhr3")
+theme_override_font_sizes/font_size = 120
+text = "Game Over"
+
+[node name="RetryButton" type="Button" parent="HUD/GameOverGroup"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_fxhr3")
+theme_override_font_sizes/font_size = 64
+text = "Retry"
+
+[connection signal="pressed" from="HUD/GameOverGroup/RetryButton" to="." method="_on_retry_button_pressed"]

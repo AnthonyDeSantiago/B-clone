@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3 uid="uid://bdu6j7t406lbe"]
+
+[ext_resource type="Script" path="res://gun.gd" id="1_1rppw"]
+[ext_resource type="Texture2D" uid="uid://dm0jdh7gjv6n5" path="res://icon.svg" id="2_4w25k"]
+[ext_resource type="PackedScene" uid="uid://hor1ngkohlyr" path="res://Chars/projectile.tscn" id="2_lu1q1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_10vk1"]
+
+[node name="gun" type="Node2D"]
+script = ExtResource("1_1rppw")
+metadata/projectile_array = [ExtResource("2_lu1q1")]
+
+[node name="Icon" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(102.5, -4.3125)
+scale = Vector2(0.507813, 0.151367)
+texture = ExtResource("2_4w25k")
+
+[node name="Icon2" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(85, 16)
+scale = Vector2(0.203125, 0.234375)
+texture = ExtResource("2_4w25k")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_10vk1")
+debug_color = Color(0, 0.435294, 1, 0.313726)
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(140, -5)
+
+[node name="fire_timer" type="Timer" parent="."]
+wait_time = 0.1
+autostart = true
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_enemy_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_enemy_exit"]
+[connection signal="timeout" from="fire_timer" to="." method="_on_fire_timer_timeout"]
